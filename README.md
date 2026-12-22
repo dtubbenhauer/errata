@@ -6,6 +6,13 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2020
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2020 | [Finitary birepresentations of finitary bicategories](papers/2008.01658.md) · with Marco Mackaay, Volodymyr Mazorchuk, Vanessa Miemietz and Xiaoting Zhang | [2008.01658v3](https://arxiv.org/abs/2008.01658v3) |
+| 2020 | [The center of SL₂ tilting modules](papers/2004.10146.md) · with Paul Wedrich | [2004.10146v2](https://arxiv.org/abs/2004.10146v2) |
+
 ## Papers from 2019
 
 | Preprint | Paper and corrections | Version checked |
