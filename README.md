@@ -4,6 +4,15 @@ Proposed corrections to mathematical statements and formulas in papers by Daniel
 
 The list is a work in progress. It omits proof issues and purely typographical changes. Where a statement fails, a small example or a replacement formula is included whenever possible.
 
+Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
+
+## Papers from 2014
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2014 | [Diagram categories for U_q-tilting modules at roots of unity](papers/1409.2799.md) · with Henning Haahr Andersen | [1409.2799v2](https://arxiv.org/abs/1409.2799v2) |
+| 2014 | [glₙ-webs, categorification and Khovanov–Rozansky homologies](papers/1404.5752.md) | [1404.5752v3](https://arxiv.org/abs/1404.5752v3) |
+
 ## Papers before 2014
 
 | Preprint | Paper and corrections | Version checked |
@@ -12,8 +21,11 @@ The list is a work in progress. It omits proof issues and purely typographical c
 | 2012 | [The sl₃ web algebra](papers/1206.2118.md) · with Marco Mackaay and Weiwei Pan | [1206.2118v5](https://arxiv.org/abs/1206.2118v5) |
 | 2013 | [sl₃-web bases, intermediate crystal bases and categorification](papers/1310.2779.md) | [1310.2779v3](https://arxiv.org/abs/1310.2779v3) |
 
-The year is the year of the first arXiv submission. All three papers appeared in 2014.
+All three papers in this section appeared in 2014.
 
 ## Reproducing the examples
 
-Run `python3 checks/1111_0609.py` to check the two pairs of virtual diagrams in the [correction to §9](papers/1111.0609.md#smaller-examples). The script requires Python 3.9 or later and uses only the standard library.
+Both scripts use only the standard library and run with Python 3.9 or later.
+
+- `python3 checks/1404_5752.py` checks the pairing matrix and the composite of two differentials in the [correction to Definition 5.40](papers/1404.5752.md#web-algebras-and-link-homology).
+- `python3 checks/1111_0609.py` checks the two pairs of virtual diagrams in the [correction to §9](papers/1111.0609.md#smaller-examples).
