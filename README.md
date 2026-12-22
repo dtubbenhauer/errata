@@ -6,6 +6,13 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2018
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2018 | [Algebraic properties of zigzag algebras](papers/1807.11173.md) · with Michael Ehrig | [1807.11173v2](https://arxiv.org/abs/1807.11173v2) |
+| 2018 | [Trihedral Soergel bimodules](papers/1804.08920.md) · with Marco Mackaay, Volodymyr Mazorchuk and Vanessa Miemietz | [1804.08920v2](https://arxiv.org/abs/1804.08920v2) |
+
 ## Papers from 2017
 
 | Preprint | Paper and corrections | Version checked |
