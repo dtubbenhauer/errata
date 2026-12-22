@@ -6,6 +6,16 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2015
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2015 | [The Blanchet-Khovanov algebras](papers/1510.04884.md) · with Michael Ehrig and Catharina Stroppel | [1510.04884v3](https://arxiv.org/abs/1510.04884v3) |
+| 2015 | [Semisimplicity of Hecke and (walled) Brauer algebras](papers/1507.07676.md) · with Henning Haahr Andersen and Catharina Stroppel | [1507.07676v3](https://arxiv.org/abs/1507.07676v3) |
+| 2015 | [Super q-Howe duality and web categories](papers/1504.05069.md) · with Pedro Vaz and Paul Wedrich | [1504.05069v3](https://arxiv.org/abs/1504.05069v3) |
+| 2015 | [Cellular structures using U_q-tilting modules](papers/1503.00224.md) · with Henning Haahr Andersen and Catharina Stroppel | [1503.00224v4](https://arxiv.org/abs/1503.00224v4) |
+| 2015 | [Symmetric webs, Jones–Wenzl recursions and q-Howe duality](papers/1501.00915.md) · with David E. V. Rose | [1501.00915v2](https://arxiv.org/abs/1501.00915v2) |
+
 ## Papers from 2014
 
 | Preprint | Paper and corrections | Version checked |
