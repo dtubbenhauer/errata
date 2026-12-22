@@ -6,6 +6,15 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2021
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2021 | [Minimal presentations of glₙ-web categories](papers/2112.12688.md) · with Genta Latifi | [2112.12688v2](https://arxiv.org/abs/2112.12688v2) |
+| 2021 | [Cellularity and subdivision of KLR and weighted KLRW algebras](papers/2111.12949.md) · with Andrew Mathas | [2111.12949v4](https://arxiv.org/abs/2111.12949v4) |
+| 2021 | [SL₂ tilting modules in the mixed case](papers/2105.07724.md) · with Louise Sutton, Paul Wedrich and Jieru Zhu | [2105.07724v2](https://arxiv.org/abs/2105.07724v2) |
+| 2021 | [Handlebody diagram algebras](papers/2105.07049.md) · with Pedro Vaz | [2105.07049v3](https://arxiv.org/abs/2105.07049v3) |
+
 ## Papers from 2020
 
 | Preprint | Paper and corrections | Version checked |
