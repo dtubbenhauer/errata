@@ -6,6 +6,14 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2019
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2019 | [HOMFLYPT homology for links in handlebodies via type A Soergel bimodules](papers/1908.06878.md) · with David E.V. Rose | [1908.06878v1](https://arxiv.org/abs/1908.06878v1) |
+| 2019 | [Quivers for SL₂ tilting modules](papers/1907.11560.md) · with Paul Wedrich | [1907.11560v2](https://arxiv.org/abs/1907.11560v2) |
+| 2019 | [Simple transitive 2-representations of Soergel bimodules for finite Coxeter types](papers/1906.11468.md) · with Marco Mackaay, Volodymyr Mazorchuk, Vanessa Miemietz and Xiaoting Zhang | [1906.11468v3](https://arxiv.org/abs/1906.11468v3) |
+
 ## Papers from 2018
 
 | Preprint | Paper and corrections | Version checked |
