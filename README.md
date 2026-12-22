@@ -6,6 +6,14 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2017
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2017 | [Relative cellular algebras](papers/1710.02851.md) · with Michael Ehrig | [1710.02851v4](https://arxiv.org/abs/1710.02851v4) |
+| 2017 | [Functoriality of colored link homologies](papers/1703.06691.md) · with Michael Ehrig and Paul Wedrich | [1703.06691v2](https://arxiv.org/abs/1703.06691v2) |
+| 2017 | [Webs and q-Howe dualities in types BCD](papers/1701.02932.md) · with Antonio Sartori | [1701.02932v2](https://arxiv.org/abs/1701.02932v2) |
+
 ## Papers from 2016
 
 | Preprint | Paper and corrections | Version checked |
