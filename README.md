@@ -6,6 +6,15 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2016
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2016 | [Simple transitive 2-representations via (co)algebra 1-morphisms](papers/1612.06325.md) · with Marco Mackaay, Volodymyr Mazorchuk and Vanessa Miemietz | [1612.06325v4](https://arxiv.org/abs/1612.06325v4) |
+| 2016 | [Singular TQFTs, foams and type D arc algebras](papers/1611.07444.md) · with Michael Ehrig and Arik Wilbert | [1611.07444v3](https://arxiv.org/abs/1611.07444v3) |
+| 2016 | [Two-color Soergel calculus and simple transitive 2-representations](papers/1609.00962.md) · with Marco Mackaay | [1609.00962v4](https://arxiv.org/abs/1609.00962v4) |
+| 2016 | [Generic gl₂-foams, web and arc algebras](papers/1601.08010.md) · with Michael Ehrig and Catharina Stroppel | [1601.08010v3](https://arxiv.org/abs/1601.08010v3) |
+
 ## Papers from 2015
 
 | Preprint | Paper and corrections | Version checked |
