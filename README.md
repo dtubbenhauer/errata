@@ -27,6 +27,15 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 ## More by topic
 
 <details>
+<summary><strong>Sandwich cellularity</strong></summary>
+
+A simple $H_\lambda$-module $K$ contributes exactly when the [sandwich pairing](papers/2206.06678.md#sandwich-cells) stays nonzero on $K$.
+
+In many diagram algebras we get this for free. If gluing two half-diagrams gives a nonzero scalar times a permutation, we have an invertible entry in the sandwich matrix. **One such entry per layer suffices for all its simples.**
+
+</details>
+
+<details>
 <summary><strong>Bases, cell modules and diagram algebras</strong></summary>
 
 | Paper | What goes wrong | Potential quick fix |
