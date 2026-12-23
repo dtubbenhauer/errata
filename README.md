@@ -4,36 +4,72 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 
 **If you’re human**, here are the bigger ones. Click on a paper for the counterexample. Where I only know how to fix that example, I’ve said so.
 
-[Stats](#stats) · [Papers by year](#papers-from-2023)
+[Main fixes](#main-fixes) · [Stats](#stats) · [Papers by year](#papers-from-2023)
 
 ## The ones I’d check first
 
 | Paper | What goes wrong | Potential quick fix |
 | --- | --- | --- |
 | [KLR bases via crystals](papers/2309.13867.md#the-proposed-bases) | We lost a dot. For one strand and two identical red labels in type $A_1$, the proposed basis gives only $1$. | Use $1,y$ in $k[y]/(y^2)$. The general basis needs more work. |
-| [Sandwich cells](papers/2206.06678.md#sandwich-cells) · [Handlebodies](papers/2105.07049.md#sandwich-cells) · [KLRW](papers/2201.01998.md#sandwich-cells) · [crystals](papers/2309.13867.md#sandwich-cells) | A nonzero pairing can still vanish on some simples. | Test it separately on each simple of the middle algebra. |
+| [Sandwich cells](papers/2206.06678.md#sandwich-cells) · [Handlebodies](papers/2105.07049.md#sandwich-cells) · [KLRW](papers/2201.01998.md#sandwich-cells) · [crystals](papers/2309.13867.md#sandwich-cells) | A nonzero pairing can still vanish on some simples. | Test each simple separately. [One invertible entry](#main-fixes) suffices for the whole layer. |
 | [Type B webs](papers/1701.02932.md#fullness-and-centralizers) | In dimension three the determinant map changes parity. Every web preserves it, so fullness fails. | Adjoining parity on the orthogonal side removes this obstruction. Fullness still needs checking. |
 | [Link homology](papers/1404.5752.md#web-algebras-and-link-homology) | My recipe gives a $1$ where $d^2$ needs a $0$. Rescaling won’t help. | Solve $GD=B$ for the differential matrix $D$ using the full Gram matrix $G$. |
 | [Minimal web presentations](papers/2112.12688.md#the-rank-relation) | The antisymmetrizer on $n+1$ strands can survive at rank $n$. | Add the rank relation in Definition 2.8. |
 | [Generic foams](papers/1601.08010.md#the-six-parameters) | The six-parameter construction can fail to be monoidal. Dot migration can kill a nonzero identity. | I don’t have a general fix yet. |
 | [Verma Howe duality and LKB](papers/2207.09124.md#braids-and-simplicity) | At $q=4$, the admissible tuple $(1/2,1,0)$ gives a reducible two-dimensional pure braid representation. | Excluding integral entries removes this example. I don’t know if that suffices. |
 | [Finitary birepresentations](papers/2008.01658.md#the-double-centralizer-theorem) | With the stated injectivity condition, even the identity can be missing from the double centralizer functor’s image. | Try requiring injectivity among equivariant functors. This needs checking. |
-| [Rank one web representations](papers/2307.00785.md) | The GL₂ equations miss a full rotation. For SO₃ at $q=1$, symmetric and alternating tensors give inequivalent examples in dimension three. | Impose rotation invariance for GL₂. Drop uniqueness for SO₃. Both classifications need checking. |
+| [Rank one web representations](papers/2307.00785.md) | The GL₂ equations miss a full rotation. For SO₃ at $q=1$, symmetric and alternating tensors give inequivalent examples in dimension three. | Impose rotation invariance and change bases simultaneously. For SO₃ at $q=1$ in dimension three I get [three classes](#main-fixes). |
 | [Hecke and Brauer algebras](papers/1507.07676.md#semisimplicity-criteria) | The criterion fails in type $B_2$ at a primitive eighth root. The sign of the Brauer parameter matters too. | Use Ariki’s criterion in type B. For Brauer in characteristic zero, separate positive, negative even and negative odd integers. |
 | [Handlebody polynomial action](papers/2105.07049.md#braids-and-the-polynomial-action) | Distinct free group elements act identically. | Drop faithfulness. The semidirect product still gives the group basis. |
 | [SL₂ tilting centre](papers/2004.10146.md#the-center) | The centre in Theorem A misses the central idempotents projecting onto blocks. | Take a product over blocks and allow arbitrary families of loop coefficients within each block. |
 | [Symplectic Howe duality](papers/2303.04264.md#the-two-actions-and-howe-duality) | The negative-type module violates the commutator relation. | Negate $E$ on that module. In exterior degree $d$ use type $(-1)^{d-n}$. |
 
-## More by topic
+## Main fixes
 
 <details>
 <summary><strong>Sandwich cellularity</strong></summary>
 
-A simple $H_\lambda$-module $K$ contributes exactly when the [sandwich pairing](papers/2206.06678.md#sandwich-cells) stays nonzero on $K$.
+I checked the pairing once per layer. I should have checked it **once per simple**.
 
-In many diagram algebras we get this for free. If gluing two half-diagrams gives a nonzero scalar times a permutation, we have an invertible entry in the sandwich matrix. **One such entry per layer suffices for all its simples.**
+For a finite sandwich filtration with unital Artinian middle algebras, keep precisely the pairs $(\lambda,K)$ for which $K$ is a simple $H_\lambda$-module and some entry of the sandwich matrix $F_\lambda$ acts nontrivially on $K$. For instance, $(1,0)$ in $k\times k$ keeps the first character and kills the second. See [Guay–Wilcox, Theorem 1.3](https://sites.ualberta.ca/~nguay/NGuay_Almost_cellular.pdf#page=3).
+
+**When does the original answer work?** All simples of $H_\lambda$ contribute exactly when the entries of $F_\lambda$ generate $H_\lambda$ as a two-sided ideal. Equivalently, $J_\lambda^2=J_\lambda$ for the layer before adjoining a unit. Indeed, with $X\star Y=XF_\lambda Y$, the span of the products consists of all matrices over that ideal.
+
+In many diagram algebras one gluing does the job. If it gives a nonzero scalar times a permutation, that entry is invertible. The whole matrix can be singular.
+
+[Sandwich cells](papers/2206.06678.md#sandwich-cells) · [Handlebodies](papers/2105.07049.md#sandwich-cells) · [KLRW](papers/2201.01998.md#sandwich-cells) · [Crystals](papers/2309.13867.md#sandwich-cells)
 
 </details>
+
+<details>
+<summary><strong>Rank one web representations</strong></summary>
+
+**GL₂ ([Theorem 4B.2](https://arxiv.org/pdf/2307.00785v3#page=13)).** Normalize the phantom caps to $1$ and the ordinary caps on $X\otimes Y$ and $Y\otimes X$ to $I$ and $D^{-1}$, respectively. Write $T=(t_{i1j})$ for the trivalent form and $S$ for the coform in the same index order. The missing condition is a full turn of the vertex.
+
+$$
+D^\top T D=T,\qquad TD S^\top=I,\qquad \operatorname{tr}D=[2]_q.
+$$
+
+These are rotation, $H=I$ and the circle relation. Thus $S=(TD)^{-\top}$ and $\operatorname{tr}(D^{-1})=\operatorname{tr}D$. Use **one** change of basis $U$ on $X$, sending $(D,T)$ to $(U^{-1}DU,U^\top TU)$. Over $\mathbb C$ a scalar change on the phantom line can be absorbed into $U$. The phantom sign carries no information. Compare [Mrozinski, Theorems 5.3–5.4](https://arxiv.org/pdf/1201.3494#page=14).
+
+**SO₃ ([Lemma 5C.9](https://arxiv.org/pdf/2307.00785v3#page=19)).** At $q=1$ in dimension three I get **three classes** over $\mathbb C$. The [alternating and symmetric examples](papers/2307.00785.md) account for two. The third comes from a Jordan block.
+
+Here is a quick count, following [Mrozinski, §5.2](https://arxiv.org/pdf/1303.7091#page=22). Write $b$ for the cap and $m$ for the trivalent vertex with two inputs and one output. Adjoin a unit to $V=\mathbb C^3$ and choose $c$ with $c^2=-2$. Define the product and functional by
+
+$$
+xy=b(x,y)1+c m(x,y),\qquad \varphi(a1+x)=a.
+$$
+
+Rotation and $H=I$ give associativity. The inverse tensor of the pairing $(u,v)\mapsto\varphi(uv)$ is $1\otimes1+\mathrm{cup}$. Its product is $4\cdot1$ by the circle and monogon relations, so dividing it by four gives a separability element. This leaves just two algebras.
+
+- On $\mathbb C^4$ the product of the inverse tensor has coordinates $1/w_i$, so all four weights $w_i$ are $1/4$.
+- On $M_2(\mathbb C)$ write $\varphi(x)=\operatorname{tr}(Qx)$. Then $\operatorname{tr}Q=1$ and $\operatorname{tr}(Q^{-1})=4$, giving $\det Q=1/4$. Hence $Q$ is conjugate to $I/2$ or a single Jordan block with eigenvalue $1/2$.
+
+Conversely, take $V=\ker\varphi$ and recover $b$ and $m$ from the product above. An equivalence preserves both the algebra and $\varphi$, so the three cases are distinct.
+
+</details>
+
+## More by topic
 
 <details>
 <summary><strong>Bases, cell modules and diagram algebras</strong></summary>
