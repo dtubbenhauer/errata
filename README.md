@@ -31,7 +31,7 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 
 I checked the pairing once per layer. I should have checked it **once per simple**.
 
-For a finite sandwich filtration with unital Artinian middle algebras, keep precisely the pairs $(\lambda,K)$ for which $K$ is a simple $H_\lambda$-module and some entry of the sandwich matrix $F_\lambda$ acts nontrivially on $K$. For instance, $(1,0)$ in $k\times k$ keeps the first character and kills the second. See [Guay–Wilcox, Theorem 1.3](https://sites.ualberta.ca/~nguay/NGuay_Almost_cellular.pdf#page=3).
+For a finite sandwich filtration with unital Artinian middle algebras, keep precisely the pairs $(\lambda,K)$ for which $K$ is a simple $H_\lambda$-module and some entry of the sandwich matrix $F_\lambda$ acts nontrivially on $K$. For instance, $(1,0)$ in $k\times k$ keeps the first character and kills the second.
 
 **When does the original answer work?** All simples of $H_\lambda$ contribute exactly when the entries of $F_\lambda$ generate $H_\lambda$ as a two-sided ideal. Equivalently, $J_\lambda^2=J_\lambda$ for the layer before adjoining a unit. Indeed, with $X\star Y=XF_\lambda Y$, the span of the products consists of all matrices over that ideal.
 
@@ -47,10 +47,10 @@ In many diagram algebras one gluing does the job. If it gives a nonzero scalar t
 **GL₂ ([Theorem 4B.2](https://arxiv.org/pdf/2307.00785v3#page=13)).** Normalize the phantom caps to $1$ and the ordinary caps on $X\otimes Y$ and $Y\otimes X$ to $I$ and $D^{-1}$, respectively. Write $T=(t_{i1j})$ for the trivalent form and $S$ for the coform in the same index order. The missing condition is a full turn of the vertex.
 
 $$
-D^\top T D=T,\qquad TD S^\top=I,\qquad \operatorname{tr}D=[2]_q.
+D^\top T D=T,\qquad TD S^\top=I,\qquad trD=[2]_q.
 $$
 
-These are rotation, $H=I$ and the circle relation. Thus $S=(TD)^{-\top}$ and $\operatorname{tr}(D^{-1})=\operatorname{tr}D$. Use **one** change of basis $U$ on $X$, sending $(D,T)$ to $(U^{-1}DU,U^\top TU)$. Over $\mathbb C$ a scalar change on the phantom line can be absorbed into $U$. The phantom sign carries no information. Compare [Mrozinski, Theorems 5.3–5.4](https://arxiv.org/pdf/1201.3494#page=14).
+These are rotation, $H=I$ and the circle relation. Thus $S=(TD)^{-\top}$ and $tr(D^{-1})=trD$. Use **one** change of basis $U$ on $X$, sending $(D,T)$ to $(U^{-1}DU,U^\top TU)$. Over $\mathbb C$ a scalar change on the phantom line can be absorbed into $U$. The phantom sign carries no information. Compare [Mrozinski, Theorems 5.3–5.4](https://arxiv.org/pdf/1201.3494#page=14).
 
 **SO₃ ([Lemma 5C.9](https://arxiv.org/pdf/2307.00785v3#page=19)).** At $q=1$ in dimension three I get **three classes** over $\mathbb C$. The [alternating and symmetric examples](papers/2307.00785.md) account for two. The third comes from a Jordan block.
 
@@ -63,7 +63,7 @@ $$
 Rotation and $H=I$ give associativity. The inverse tensor of the pairing $(u,v)\mapsto\varphi(uv)$ is $1\otimes1+\mathrm{cup}$. Its product is $4\cdot1$ by the circle and monogon relations, so dividing it by four gives a separability element. This leaves just two algebras.
 
 - On $\mathbb C^4$ the product of the inverse tensor has coordinates $1/w_i$, so all four weights $w_i$ are $1/4$.
-- On $M_2(\mathbb C)$ write $\varphi(x)=\operatorname{tr}(Qx)$. Then $\operatorname{tr}Q=1$ and $\operatorname{tr}(Q^{-1})=4$, giving $\det Q=1/4$. Hence $Q$ is conjugate to $I/2$ or a single Jordan block with eigenvalue $1/2$.
+- On $M_2(\mathbb C)$ write $\varphi(x)=tr(Qx)$. Then $trQ=1$ and $tr(Q^{-1})=4$, giving $\det Q=1/4$. Hence $Q$ is conjugate to $I/2$ or a single Jordan block with eigenvalue $1/2$.
 
 Conversely, take $V=\ker\varphi$ and recover $b$ and $m$ from the product above. An equivalence preserves both the algebra and $\varphi$, so the three cases are distinct.
 
@@ -79,7 +79,7 @@ P=(\alpha,0,1,\varepsilon\omega^2,\omega,\varepsilon\omega),
 \qquad \varepsilon=\pm1,\quad \omega\text{ invertible}.
 $$
 
-For $\varepsilon=-1$ we can even keep $\beta$ arbitrary. The seam functional on ordinary labels $a,b$ is $\omega\operatorname{tr}_o(a\,\sigma(b))$, where $\sigma(X)=X$ for the plus sign and $\sigma(X)=\beta-X$ for the minus sign. Both substitutions are involutions of the dot algebra. This is exactly what fails in the [counterexample](papers/1601.08010.md#the-six-parameters).
+For $\varepsilon=-1$ we can even keep $\beta$ arbitrary. The seam functional on ordinary labels $a,b$ is $\omega tr_o(a\,\sigma(b))$, where $\sigma(X)=X$ for the plus sign and $\sigma(X)=\beta-X$ for the minus sign. Both substitutions are involutions of the dot algebra. This is exactly what fails in the [counterexample](papers/1601.08010.md#the-six-parameters).
 
 **Why monoidal?** At $\omega=1$ the plus sign amounts to erasing the phantom facets. The minus sign gives Blanchet evaluation with $h=\beta$ and $t=\alpha$ [as in Beliakova–Hogancamp–Putyra–Wehrli, §2.5](https://arxiv.org/pdf/1903.12194#page=14). In either case a [cup basis](https://arxiv.org/pdf/1903.12194#page=12) amounts to choosing which ordinary circles get a dot. Disjoint union takes pairs of basis elements to a basis.
 
