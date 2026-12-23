@@ -6,6 +6,16 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2023
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2023 | [Cellularity of KLR and weighted KLRW algebras via crystals](papers/2309.13867.md) · with Andrew Mathas | [2309.13867v3](https://arxiv.org/abs/2309.13867v3) |
+| 2023 | [Asymptotics in finite monoidal categories](papers/2307.03044.md) · with Abel Lacabanne and Pedro Vaz | [2307.03044v2](https://arxiv.org/abs/2307.03044v2) |
+| 2023 | [On rank one 2-representations of web categories](papers/2307.00785.md) | [2307.00785v3](https://arxiv.org/abs/2307.00785v3) |
+| 2023 | [On a symplectic quantum Howe duality](papers/2303.04264.md) · with Elijah Bodish | [2303.04264v2](https://arxiv.org/abs/2303.04264v2) |
+| 2023 | [Growth rates of the number of indecomposable summands in tensor powers](papers/2301.00885.md) · with Kevin Coulembier and Victor Ostrik | [2301.00885v2](https://arxiv.org/abs/2301.00885v2) |
+
 ## Papers from 2022
 
 | Preprint | Paper and corrections | Version checked |
