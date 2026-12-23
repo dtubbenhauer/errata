@@ -13,7 +13,6 @@ If you’re human, here are four mistakes worth knowing about.
 
 Across **39 papers** and **1,641 pages** I get **791 entries**. That’s **0.48 mistakes per page**, or one every **2.07 pages**. Yes, I counted the references. I need all the help I can get.
 
-<details>
 <summary>Am I getting better at this?</summary>
 
 | Year | Papers | Pages | Entries | Mistakes per page |
@@ -35,11 +34,9 @@ Across **39 papers** and **1,641 pages** I get **791 entries**. That’s **0.48 
 
 I count each entry with a bold page link once, even when it covers several related statements. Page counts include every page of the arXiv versions linked below.
 
-</details>
-
 ## About this list
 
-These are proposed corrections to mathematical statements and formulas in papers by Daniel Tubbenhauer and coauthors. The list is a work in progress. It omits proof issues and purely typographical changes. Where possible, each entry gives a small counterexample or a fix.
+These are proposed corrections to mathematical statements and formulas in papers by me (Daniel Tubbenhauer), and I take full responsibility for the mistakes. The list is a work in progress. It omits proof issues and purely typographical changes. Where possible, each entry gives a small counterexample or a fix.
 
 Page numbers refer to the linked arXiv version. The published version may differ. Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
