@@ -1,10 +1,47 @@
 # Errata
 
-Proposed corrections to mathematical statements and formulas in papers by Daniel Tubbenhauer and coauthors. Each entry refers to the linked arXiv version. Page numbers are those of the preprint. The published version may differ.
+If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll enjoy them.
 
-The list is a work in progress. It omits proof issues and purely typographical changes. Where a statement fails, a small example or a replacement formula is included whenever possible.
+If you’re human, here are four mistakes worth knowing about.
 
-Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
+- **[Virtual knots](papers/1111.0609.md#smaller-examples).** I said we needed seven crossings. Two diagrams with five and six classical crossings already give knots with the same Jones polynomial and different Khovanov homology.
+- **[Link homology](papers/1404.5752.md#web-algebras-and-link-homology).** My recipe for the differential can give a nonzero entry in $d^2$. In a one-crossing example, inserting the inverse Gram matrix turns a $1$ into the required $0$.
+- **[Type B webs](papers/1701.02932.md#fullness-and-centralizers).** Every web preserves degree parity. In dimension three that rules out the determinant map from degree zero to degree three.
+- **[KLR bases](papers/2309.13867.md#the-proposed-bases).** We lost a dot. With one strand and two identical red labels in type $A_1$, the proposed cyclotomic basis gives only $1$. The algebra is $k[y]/(y^2)$, so we need $y$ too.
+
+## Stats
+
+Across **39 papers** and **1,641 pages** I get **791 entries**. That’s **0.48 mistakes per page**, or one every **2.07 pages**. Yes, I counted the references. I need all the help I can get.
+
+<details>
+<summary>Am I getting better at this?</summary>
+
+| Year | Papers | Pages | Entries | Mistakes per page |
+| --- | ---: | ---: | ---: | ---: |
+| 2011 | 1 | 78 | 22 | 0.28 |
+| 2012 | 1 | 76 | 23 | 0.30 |
+| 2013 | 1 | 66 | 18 | 0.27 |
+| 2014 | 2 | 109 | 51 | 0.47 |
+| 2015 | 5 | 218 | 93 | 0.43 |
+| 2016 | 4 | 161 | 67 | 0.42 |
+| 2017 | 3 | 120 | 54 | 0.45 |
+| 2018 | 2 | 85 | 65 | 0.76 |
+| 2019 | 3 | 125 | 59 | 0.47 |
+| 2020 | 2 | 74 | 33 | 0.45 |
+| 2021 | 4 | 189 | 105 | 0.56 |
+| 2022 | 6 | 178 | 100 | 0.56 |
+| 2023 | 5 | 162 | 101 | 0.62 |
+| **Total** | **39** | **1,641** | **791** | **0.48** |
+
+I count each entry with a bold page link once, even when it covers several related statements. Page counts include every page of the arXiv versions linked below.
+
+</details>
+
+## About this list
+
+These are proposed corrections to mathematical statements and formulas in papers by Daniel Tubbenhauer and coauthors. The list is a work in progress. It omits proof issues and purely typographical changes. Where possible, each entry gives a small counterexample or a fix.
+
+Page numbers refer to the linked arXiv version. The published version may differ. Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
 ## Papers from 2023
 
