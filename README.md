@@ -98,15 +98,13 @@ Here is a conditional repair. Let $C$ be the coalgebra of §5, take $C^\star\das
 
 Take as target the **direct summands of cofree bicomodules** $DGD$, with $G$ in $\mathcal C_{\mathcal H}$. These are the injectives in the ambient bicomodule category by the two-sided version of [Lemma 4.1](https://arxiv.org/pdf/2008.01658v3#page=22).
 
-Why this target? Assume $\mathcal H$ is stable under adjoints and is a single left and right cell in $\mathcal C_{\mathcal H}$. Then the $CGC^\star$ generate $\operatorname{add}(\mathcal H)$ under sums and summands. Indeed, each $F\in\mathcal H$ is a summand of both $CU$ and $VC^\star$ for suitable $U,V$. By the zigzag identity it is a summand of $FF^\star F$, hence of $C(UF^\star V)C^\star$.
+Why this target? Assume $\mathcal H$ is stable under adjoints and is a single left and right cell in $\mathcal C_{\mathcal H}$. Then the $CGC^\star$ generate $add(\mathcal H)$ under sums and summands. Indeed, each $F\in\mathcal H$ is a summand of both $CU$ and $VC^\star$ for suitable $U,V$. By the zigzag identity it is a summand of $FF^\star F$, hence of $C(UF^\star V)C^\star$.
 
 The image of $CGC^\star$ is $DGD$. For maps into these generators, cofreeness and adjunction give
 
-$$
-\operatorname{Hom}_{D\text{-}D}(C^\star F C,DGD)
-\cong \operatorname{Hom}(C^\star F C,G)
-\cong \operatorname{Hom}(F,CGC^\star).
-$$
+$Hom_{D\text{-}D}(C^\star F C,DGD)
+\cong Hom(C^\star F C,G)
+\cong Hom(F,CGC^\star).$
 
 The inverse sends $f$ to $C^\star f C$. Now split idempotents on both sides. The point still to check in full generality is the comparison with the double centralizer.
 
