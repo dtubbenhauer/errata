@@ -13,7 +13,7 @@ If you’re human, here are four mistakes worth knowing about.
 
 Across **39 papers** and **1,641 pages** I get **791 entries**. That’s **0.48 mistakes per page**, or one every **2.07 pages**. Yes, I counted the references. I need all the help I can get.
 
-<summary>Am I getting better at this?</summary>
+Am I getting better at this?
 
 | Year | Papers | Pages | Entries | Mistakes per page |
 | --- | ---: | ---: | ---: | ---: |
