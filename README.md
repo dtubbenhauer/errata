@@ -4,7 +4,7 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 
 **If you’re human**, here are the bigger ones. Click on a paper for the counterexample. Where I only know how to fix that example, I’ve said so.
 
-[Main fixes](#main-fixes) · [Stats](#stats) · [Papers by year](#papers-from-2023)
+[Main fixes](#main-fixes) · [Stats](#stats) · [Papers by year](#papers-from-2026)
 
 ## The ones I’d check first
 
@@ -23,6 +23,11 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 | [Handlebody polynomial action](papers/2105.07049.md#braids-and-the-polynomial-action) | Distinct free group elements act identically. | For a faithful action, use [two variables per strand](#handlebody-fix). |
 | [SL₂ tilting centre](papers/2004.10146.md#the-center) | The centre in Theorem A misses the central idempotents projecting onto blocks. | Take [products over blocks and over loops](#centre-fix). |
 | [Symplectic Howe duality](papers/2303.04264.md#the-two-actions-and-howe-duality) | The negative-type module violates the commutator relation. | [Negate $E$](#symplectic-fix) on that module. In exterior degree $d$ use type $(-1)^{d-n}$. |
+| [Affine diagram categories](papers/2512.05510.md#winding-in-the-periodic-algebras) | We lost a winding parameter. Even periodic Temperley–Lieb on three strands at $\beta=1$ has infinitely many simples. | Keep track of [winding and block stabilizers](#affine-fix). I don’t have a full replacement for the classification. |
+| [Infinite monoidal categories](papers/2404.09513.md#sustainable-positive-recurrence) | Every fixed endpoint grows at most like $3^n$, yet the total grows like $4^n$. | [Control the total weight](#infinite-fix) outside the final class. |
+| [Fractal tensor powers](papers/2405.16786.md#even-and-odd-tensor-powers) | In characteristic two consecutive odd and even powers have the same number of summands. A single continuous periodic factor would make their ratio tend to two. | [Separate even and odd powers](#fractal-fix). The main two-sided bounds allow both. |
+| [Growth in diagram categories](papers/2503.00685.md#cobordisms) | We forgot the handles on components that stop halfway. Already $b_1=2k$ for generic parameters, where the formula gives $k+1$. | Impose the handle relation and [decorate every terminating block](#cobordism-fix). |
+| [Orthogonal webs](papers/2401.00704.md#web-relations) | The defining relations give both $N$ and $-N$ for the same circle. | [Reverse the sign](#orthogonal-fix) in the top of the binomial for the order drawn. |
 
 ## Main fixes
 
@@ -255,6 +260,81 @@ Since $K$ acts in degree $d$ by $(-q)^{d-n}$, the $\mathfrak{sl}_2$ factor paire
 
 </details>
 
+<a name="affine-fix"></a>
+
+<details>
+<summary><strong>Affine diagram categories</strong></summary>
+
+**A single strand can still wind.** In periodic Temperley–Lieb on three strands at $\beta=1$, I can make the trace of $e_0e_1e_2$ any complex number other than $0,1$ on a three-dimensional simple. This already rules out the finite list in Theorem 3C.1(c,d).
+
+**A separate problem with partitions.** Setting $t_i^r=1$ limits individual twists. A block can still be joined to its own translates by any subgroup $d\mathbb Z$. Even at $r=1$ the proposed quotient can be infinite-dimensional.
+
+At $\beta=1$ we can get a finite quotient by forgetting free loops and reducing **all** relative positions modulo $r$, including those from a vertex to itself. At $r=1$ we recover ordinary partitions. The cell structure still needs checking.
+
+[The simple modules](papers/2512.05510.md#winding-in-the-periodic-algebras) · [The quotient](papers/2512.05510.md#affine-partitions)
+
+</details>
+
+<a name="infinite-fix"></a>
+
+<details>
+<summary><strong>Asymptotics in infinite monoidal categories</strong></summary>
+
+**Where did the extra $4^n$ come from?** In Theorem 5.9 we bound paths to each fixed vertex. In the example a path can keep moving to the right. Summing over all endpoints gives $4^n+3^n-1$, although every nontrivial finite cutoff predicts $3^n$.
+
+One sufficient fix when the unique basic class is finite and final, of radius $\lambda$, is to bound the total weight of paths still outside it and of those just entering it by $O(\rho^n)$ for some $\rho<\lambda$. Split the paths by their first visit and apply finite Perron–Frobenius theory inside the class.
+
+Theorem 4.18 has a separate problem. For $1\oplus\chi$ with $\chi(1)=2$ on $\mathbb Z$, the closure is a rank-one torus but the walk can only stay put or move right. The rank alone doesn’t tell us whether the walk returns.
+
+[Theorem 5.9 and a sufficient condition](papers/2404.09513.md#sustainable-positive-recurrence) · [Theorem 4.18](papers/2404.09513.md#recurrence)
+
+</details>
+
+<a name="fractal-fix"></a>
+
+<details>
+<summary><strong>Fractal tensor powers in characteristic two</strong></summary>
+
+We have $b_{2m-1}=b_{2m}$. The normalization $n^{t_2}2^n$ nearly doubles in one step. A continuous periodic function of $\log_4 n$ cannot compensate for that.
+
+Keep the even subsequence in Proposition 7B.1. If its periodic factor is $h$, use $2h$ on the odd subsequence. The bounds in Main Theorem 1B.8 need no change for this.
+
+[Even and odd powers](papers/2405.16786.md#even-and-odd-tensor-powers) · [Check the numbers](checks/2405_16786.py)
+
+</details>
+
+<a name="cobordism-fix"></a>
+
+<details>
+<summary><strong>Growth in diagram categories</strong></summary>
+
+Evaluating closed surfaces leaves cylinders of every genus. First impose the degree-$k$ handle relation. Each component that stops before the middle then has $k$ possible decorations. For $i$ blocks with $m$ through blocks we missed a factor of $k^{i-m}$.
+
+In the split semisimple case with distinct handle roots the corrected exponential generating function is
+
+$$
+\exp\!\left(\frac{k}{2}(e^{2x}-1)+k(e^x-1)\right).
+$$
+
+The leading $n$th-root estimate stays the same.
+
+[The count and the asymptotic formula](papers/2503.00685.md#cobordisms)
+
+</details>
+
+<a name="orthogonal-fix"></a>
+
+<details>
+<summary><strong>Orthogonal webs</strong></summary>
+
+Read Definition 3.1(c) from bottom to top. For $a=b=1$ we first raise both labels by one and then lower them. The relation should read $fe=ef+(N-k-l)\mathrm{id}$. At $k=l=0$ only the circle survives, with value $N$.
+
+For the divided powers use $\binom{N-k-l+b-a}{x}$. There is a separate spanning problem in Proposition 6.17.
+
+[The two orders](papers/2401.00704.md#web-relations) · [The missing contraction](papers/2401.00704.md#semisimplification-and-spanning-sets)
+
+</details>
+
 ## More by topic
 
 <details>
@@ -262,6 +342,7 @@ Since $K$ acts in degree $d$ by $(-q)^{d-n}$, the $\mathfrak{sl}_2$ factor paire
 
 | Paper | What goes wrong | Potential quick fix |
 | --- | --- | --- |
+| [Orthogonal webs](papers/2401.00704.md#semisimplification-and-spanning-sets) | The many-to-few-to-many family misses the contraction $(2,1)\to(1)$. | Split the $2$ before capping. The other family allows this. |
 | [KLR consequences](papers/2309.13867.md#consequences-for-klr-algebras) | At $\Lambda_1$ in type $B_2$, two strands give the dual numbers and the three-strand word projective splits. | Remove $\Lambda_1$ from the type B semisimplicity list. Use primitive idempotents for projective covers. |
 | [KLRW subdivision](papers/2111.12949.md#subdivision) and [cellularity](papers/2111.12949.md#tableaux-and-cellularity) | The subdivision ideal can kill the image idempotent. The proposed basis can also be linearly dependent. | No general fix yet. |
 | [Weighted KLRW bases](papers/2201.01998.md#tableaux-and-cellularity) | The tableau rule can miss a whole corner. Two dot choices can coincide. | Exclude affine positions from finite dot choices. This fixes only the duplication. |
@@ -277,6 +358,7 @@ Since $K$ acts in degree $d$ by $(-q)^{d-n}$, the $\mathfrak{sl}_2$ factor paire
 
 | Paper | What goes wrong | Potential quick fix |
 | --- | --- | --- |
+| [Quantum invariants](papers/2503.15810.md#counting-and-sampling) | Theorem 3.5 counts infinitely many unlinks at bounded crossing number. | For prime nonsplit unoriented alternating links and mutation-invariant data, $\delta=0.9993$ works. I haven’t verified $0.996$. |
 | [Canonical flows](papers/1404.5752.md#canonical-flows) and [web algebras](papers/1404.5752.md#web-algebras-and-link-homology) | The greedy rule gets stuck. A thin word gives a four-dimensional corner instead of a line. | Backtrack in the flow example. Use the divided-power projector for the corner. |
 | [Annular webs](papers/2204.00947.md#web-relations-and-diagram-categories) and [web evaluation](papers/2209.12169.md) | The dumbbell relation gives the wrong sign already at $q=1$. | At $q=1$ use the shuffle sign $(-1)^{ab}$. |
 | [Web evaluation](papers/2209.12169.md) | Two presentations of one web give words of different lengths. | Align the levels and boundaries, including zero strands. |
@@ -291,6 +373,9 @@ Since $K$ acts in degree $d$ by $(-q)^{d-n}$, the $\mathfrak{sl}_2$ factor paire
 
 | Paper | What goes wrong | Potential quick fix |
 | --- | --- | --- |
+| [Piecewise linear representations](papers/2408.00949.md#products-and-cyclic-groups) | The product rule gives six real simples for $C_3\times C_5$. There are eight. | Pair the complex characters by simultaneous conjugation. |
+| [Interaction graphs](papers/2408.00949.md#interaction-graphs) | A nonzero piecewise linear map can vanish on each coordinate line. Counting paths misses this. | Test whole isotypic components when defining their edges. This alone won’t give an evaluation rule. |
+| [Hecke and asymptotic categories](papers/2409.01005.md#the-modular-data) | The sign in Theorem 4B.5(b) can change within one orbit. The twists in (c) run backwards. | Include $(-1)^{(e-1)(r_f+r_g)}$ and invert the indicated diagonal entry of $T^a$. |
 | [Two-colour Soergel calculus](papers/1609.00962.md#equivalence-and-the-choice-of-weights) | In infinite dihedral type the coloured graph alone misses inequivalent actions. | Keep the vertex weights up to common scaling and relabelling. |
 | [Trihedral Soergel bimodules](papers/1804.08920.md#graphs-and-positive-representations) | Independent grading shifts produce infinitely many missing cases. | Choose compatible shifts before comparing graphs. |
 | [ADE classifications](papers/1612.06325.md#the-two-ade-classifications) | Distinct algebras can present the same module category. | State uniqueness up to Morita equivalence. |
@@ -305,6 +390,8 @@ Since $K$ acts in degree $d$ by $(-q)^{d-n}$, the $\mathfrak{sl}_2$ factor paire
 
 | Paper | What goes wrong | Potential quick fix |
 | --- | --- | --- |
+| [KL polynomials](papers/2412.01283.md#the-random-polynomial-model) | In Lemma 9.1 the sample is infinite. Bounding absolute values still gives at most half by pairing $f(q)$ with $f(-q)$. | Drop the random-polynomial assertion. The KL conjecture is separate. See also the [corrected first-row counts](papers/2412.01283.md#first-row-statistics). |
+| [Finite monoids](papers/2502.02849.md#matrix-and-transformation-monoids) | For the trivial module of $M(2,2)$, Proposition 3 gives $2/3$. The answer is $1$. | Restore the hypothesis that only the identity acts as the identity. |
 | [Symplectic canonical basis](papers/2303.04264.md#rainbows-crystals-and-the-canonical-basis) | A proposed canonical vector fails bar invariance. | Scan left to right. Pair each empty column with the nearest unmatched full column to its left, if available. |
 | [Symplectic differential operators](papers/2303.04264.md#based-modules-and-differential-operators) | At $n=1$ the relations force $(1-q^4)\partial_{-1}=0$, contradicting the proposed basis. | No general fix yet. |
 | [Fundamental tilting characters](papers/2303.04264.md#fundamental-tilting-characters) | The recursion can subtract the wrong summands. | For $k-2i$, use $n-k+2i$ as the top of the quantum binomial. |
@@ -317,7 +404,7 @@ I’m quite happy about one smaller mistake. I thought it took seven crossings t
 
 ## Stats
 
-Across **39 papers** and **1,641 pages** I get **791 entries**. That’s **0.48 mistakes per page**, or one every **2.07 pages**. Yes, I counted the references. I need all the help I can get.
+Across **49 papers** and **1,924 pages** I get **966 entries**. That’s **0.50 mistakes per page**, or one every **1.99 pages**. Yes, I counted the references. I need all the help I can get.
 
 Am I getting better at this?
 
@@ -336,7 +423,10 @@ Am I getting better at this?
 | 2021 | 4 | 189 | 105 | 0.56 |
 | 2022 | 6 | 178 | 100 | 0.56 |
 | 2023 | 5 | 162 | 101 | 0.62 |
-| **Total** | **39** | **1,641** | **791** | **0.48** |
+| 2024 | 6 | 209 | 127 | 0.61 |
+| 2025 | 4 | 74 | 48 | 0.65 |
+| 2026 | 0 | 0 | 0 | — |
+| **Total** | **49** | **1,924** | **966** | **0.50** |
 
 I count each entry with a bold page link once, even when it covers several related statements. Page counts include every page of the arXiv versions linked below.
 
@@ -345,6 +435,67 @@ I count each entry with a bold page link once, even when it covers several relat
 These are proposed corrections to mathematical statements and formulas in papers by me (Daniel Tubbenhauer), and I take full responsibility for the mistakes. The list is a work in progress. It omits proof issues and purely typographical changes. Where possible, each entry gives a small counterexample or a fix.
 
 Page numbers refer to the linked arXiv version. The published version may differ. Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
+
+From 2024 onwards I check papers once they have a publication reference or are listed as “to appear”. Papers still being worked on link to their home pages and stay out of the stats.
+
+## Papers from 2026
+
+<details>
+<summary><strong>All 15 papers are still being worked on</strong></summary>
+
+- [Hexagonal webs, Schubert torsion and Kazhdan–Lusztig coefficients](https://www.dtubbenhauer.com/muthree.html) · with Tom Goertzen, Abel Lacabanne and Pedro Vaz
+- [Table of mutant knots with at most 16 crossings](https://www.dtubbenhauer.com/mutant.html) · with Stavros Garoufalidis, Shana Yunsheng Li and Victor L. Zhang
+- [Unknotting number is strictly subadditive for the trefoil](https://www.dtubbenhauer.com/unknot-trefoil.html) · with Anne Dranowski and Yura Kabkov
+- [Positivity in symmetric webs and block permanents](https://www.dtubbenhauer.com/blockpermanents.html)
+- [Annular webs and Guralnick's conjecture](https://www.dtubbenhauer.com/mutwo.html) · with Tom Goertzen, Abel Lacabanne and Pedro Vaz
+- [Webs and exponentially large mu-coefficients](https://www.dtubbenhauer.com/mu.html) · with Tom Goertzen, Abel Lacabanne and Pedro Vaz
+- [Fast factorization in diagram monoids](https://www.dtubbenhauer.com/fmonoids.html) · with Matthias Fresacher and Willow Stewart
+- [Torsion proliferation](https://www.dtubbenhauer.com/pkl.html) · with Joseph Baine
+- [The Tambara–Yamagami calculus and finite semigroups](https://www.dtubbenhauer.com/ty.html) · with Super Cao
+- [The subregular and submaximal p-cells](https://www.dtubbenhauer.com/pkl2.html) · with Vanessa Miemietz and Marie Roth
+- [Growth in affine Hecke categories](https://www.dtubbenhauer.com/growthaffinehecke.html) · with Kevin Coulembier and Jensen O'Sullivan
+- [Categorifying the Penrose polynomial using nonorientable surfaces](https://www.dtubbenhauer.com/penrose.html) · with Daniel W. Collison
+- [Presentations for categories of crystals](https://www.dtubbenhauer.com/crystal.html) · with Moaaz Alqady and David He
+- [RL unknotter, hard unknots and unknotting number](https://www.dtubbenhauer.com/unknotter.html) · with Anne Dranowski and Yura Kabkov
+- [Möbius strip diagram algebras](https://www.dtubbenhauer.com/mobius.html) · with Daniel W. Collison
+
+</details>
+
+## Papers from 2025
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2025 | [Affine diagram categories, algebras and monoids](papers/2512.05510.md) · with David He | [2512.05510v3](https://arxiv.org/abs/2512.05510v3) |
+| 2025 | [Big data comparison of quantum invariants](papers/2503.15810.md) · with Victor L. Zhang | [2503.15810v1](https://arxiv.org/abs/2503.15810v1) |
+| 2025 | [Growth problems in diagram categories](papers/2503.00685.md) · with Jonathan Gruber | [2503.00685v2](https://arxiv.org/abs/2503.00685v2) |
+| 2025 | [Growth problems for representations of finite monoids](papers/2502.02849.md) · with David He | [2502.02849v2](https://arxiv.org/abs/2502.02849v2) |
+
+<details>
+<summary><strong>Still being worked on (8 papers)</strong></summary>
+
+- [Generalized diagram categories and monoids, and their representations](https://www.dtubbenhauer.com/gendia.html) · with Matthias Fresacher and Willow Stewart
+- [Growth problems of quantum groups](https://www.dtubbenhauer.com/growth-quantum.html) · with Jensen O'Sullivan
+- [On knot detection via picture recognition](https://www.dtubbenhauer.com/knot-detector.html) · with Anne Dranowski and Yura Kabkov
+- [On detection probabilities of link invariants](https://www.dtubbenhauer.com/knot-compare2.html) · with Tuomas Kelomäki, Abel Lacabanne, Pedro Vaz and Victor L. Zhang
+- [Tensor powers of representations of (diagram) monoids](https://www.dtubbenhauer.com/growth-diagram2.html) · with David He
+- [Idempotents, traces, and dimensions in Hecke categories](https://www.dtubbenhauer.com/idem.html) · with Ben Elias and Liam Rogel
+- [Quantum topology without topology](https://www.dtubbenhauer.com/quantumtopology.html)
+- [Representation gaps of rigid planar diagram monoids](https://www.dtubbenhauer.com/rigid.html) · with Willow Stewart
+
+</details>
+
+## Papers from 2024
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2024 | [Big data approach to Kazhdan–Lusztig polynomials](papers/2412.01283.md) · with Abel Lacabanne and Pedro Vaz | [2412.01283v3](https://arxiv.org/abs/2412.01283v3) |
+| 2024 | [On Hecke and asymptotic categories for a family of complex reflection groups](papers/2409.01005.md) · with Abel Lacabanne and Pedro Vaz | [2409.01005v2](https://arxiv.org/abs/2409.01005v2) |
+| 2024 | [Equivariant neural networks and piecewise linear representation theory](papers/2408.00949.md) · with Joel Gibson and Geordie Williamson | [2408.00949v2](https://arxiv.org/abs/2408.00949v2) |
+| 2024 | [Fractal behavior of tensor powers of the two dimensional space in prime characteristic](papers/2405.16786.md) · with Kevin Coulembier, Pavel Etingof and Victor Ostrik | [2405.16786v2](https://arxiv.org/abs/2405.16786v2) |
+| 2024 | [Asymptotics in infinite monoidal categories](papers/2404.09513.md) · with Abel Lacabanne and Pedro Vaz | [2404.09513v2](https://arxiv.org/abs/2404.09513v2) |
+| 2024 | [Orthogonal webs and semisimplification](papers/2401.00704.md) · with Elijah Bodish | [2401.00704v2](https://arxiv.org/abs/2401.00704v2) |
+
+**Still being worked on** · [Diagrammatics for dicyclic groups](https://www.dtubbenhauer.com/dicyclic.html) · with Peter DeBello
 
 ## Papers from 2023
 
@@ -444,7 +595,9 @@ All three papers in this section appeared in 2014.
 
 ## Reproducing the examples
 
-Both scripts use only the standard library and run with Python 3.9 or later.
+These scripts use only the standard library and run with Python 3.9 or later.
 
+- `python3 checks/2412_01283.py` recomputes the [first rows of the Kazhdan–Lusztig tables](papers/2412.01283.md#first-row-statistics) for $S_5,S_6,S_7$ using two choices of descent.
+- `python3 checks/2405_16786.py` checks the [tensor power tables](papers/2405.16786.md#fourier-coefficients-and-numerical-data) by subtracting simple and tilting characters.
 - `python3 checks/1404_5752.py` checks the pairing matrix and the composite of two differentials in the [correction to Definition 5.40](papers/1404.5752.md#web-algebras-and-link-homology).
 - `python3 checks/1111_0609.py` checks the two pairs of virtual diagrams in the [correction to §9](papers/1111.0609.md#smaller-examples).
