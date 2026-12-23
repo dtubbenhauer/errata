@@ -10,7 +10,7 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 
 | Paper | What goes wrong | Potential quick fix |
 | --- | --- | --- |
-| [KLR bases via crystals](papers/2309.13867.md#the-proposed-bases) | We lost a dot. For one strand and two identical red labels in type $A_1$, the proposed basis gives only $1$. | Use $1,y$ in $k[y]/(y^2)$. The general basis needs more work. |
+| [KLR bases via crystals](papers/2309.13867.md#the-proposed-bases) | We lost a dot. For one strand and two identical red labels in type $A_1$, the proposed basis gives only $1$. | Use $1,y$ in $k[y]/(y^2)$. See the [proposed replacement](#klr-fix) for the cyclotomic basis. |
 | [Sandwich cells](papers/2206.06678.md#sandwich-cells) · [Handlebodies](papers/2105.07049.md#sandwich-cells) · [KLRW](papers/2201.01998.md#sandwich-cells) · [crystals](papers/2309.13867.md#sandwich-cells) | A nonzero pairing can still vanish on some simples. | Test each simple separately. [One invertible entry](#main-fixes) suffices for the whole layer. |
 | [Type B webs](papers/1701.02932.md#fullness-and-centralizers) | In dimension three the determinant map changes parity. Every web preserves it, so fullness fails. | Work [one parity at a time](#type-b-fix) and compare fixed multidegrees. |
 | [Link homology](papers/1404.5752.md#web-algebras-and-link-homology) | My recipe gives a $1$ where $d^2$ needs a $0$. Rescaling won’t help. | Solve $GD=B$ for the differential. For [graded dimensions](#link-fix), the ranks alone suffice. |
@@ -25,6 +25,21 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 | [Symplectic Howe duality](papers/2303.04264.md#the-two-actions-and-howe-duality) | The negative-type module violates the commutator relation. | [Negate $E$](#symplectic-fix) on that module. In exterior degree $d$ use type $(-1)^{d-n}$. |
 
 ## Main fixes
+
+<a name="klr-fix"></a>
+
+<details>
+<summary><strong>KLR bases via crystals</strong></summary>
+
+**We lost more than a dot.** For one strand and $m$ identical red labels, use $1,y,\ldots,y^{m-1}$. But in type $D_4$ the middle of the diagram needs arrows too.
+
+Take [Example 6G.8](https://arxiv.org/pdf/2309.13867v3#page=36). Keep one path to each of the four weight-zero vertices. The resulting corner is the zigzag algebra of $D_4$. At each vertex we have an identity and a loop. Between neighbours we have an arrow in each direction. Between distinct leaves we have nothing. So the middle diagram has to remember **both endpoints**.
+
+My [proposed replacement for ordinary cyclotomic KLR algebras (PDF)](papers/klr-layer.pdf) splits the highest weight into fundamental weights and shuffles the strands at the top and bottom. Keeping one path per crystal vertex gives projective outer modules. In this example their multiplicities are $6,2,2,2$, so they cannot be free.
+
+I still don’t have a uniform combinatorial description of the middle diagrams for all fundamental weights.
+
+</details>
 
 <details>
 <summary><strong>Sandwich cellularity</strong></summary>
