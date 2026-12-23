@@ -119,15 +119,15 @@ The inverse sends $f$ to $C^\star f C$. Now split idempotents on both sides. The
 
 Here is a shortcut. Work in total degree $l$ and take the kernel of $E$. First set all $s_i=s$, then set $q=1$ **keeping $s$ formal**. Under $m_a\leftrightarrow x^a$, [(3B.6)](https://arxiv.org/pdf/2207.09124v3#page=15) gives $E=\sum_i s^{n-i}\partial_i$. The [crossing](https://arxiv.org/pdf/2207.09124v3#page=17) acts by substitution on adjacent variables,
 
-$$
+$
 (x,y)\longmapsto ((1-s^{-2})x+s^{-1}y,\ s^{-1}x).
-$$
+$
 
 The factors $q-q^{-1}$ in the crossing cancel the denominators in the lowering operators. At $s=1$ the kernel is $\mathrm{Sym}^l W$, where $W$ is spanned by the differences $x_i-x_j$. For the standard pure braid $A_{ij}$, a conjugate of an adjacent crossing squared, the limit of $(A_{ij}-I)/(s-1)$ is
 
-$$
+$
 -2(x_i-x_j)(\partial_i-\partial_j).
-$$
+$
 
 On $W$ these operators span the symmetric matrices. Indeed, on the ambient space their off-diagonal entries distinguish the pairs and they kill the all-ones vector. Commutators supply the skew matrices. So we get $\mathfrak{gl}(W)$ acting irreducibly on $\mathrm{Sym}^l W$.
 
@@ -155,17 +155,13 @@ This gives fullness for the web maps **between fixed multidegrees**. On the infi
 
 **Use a trace-dual basis.** Rescaling in [Definition 5.40](https://arxiv.org/pdf/1404.5752v3#page=56) works when the reverse maps pair diagonally with the target basis, with nonzero diagonal. For a perfect pairing in a fixed internal degree, write $u_r$ for the source basis, $m_t$ for the target basis and $f_s$ for the reverse maps. Composing $du_r=\sum_t m_t D_{tr}$ with $f_s$ gives
 
-$$
-G_{st}=f_s\circ m_t,\qquad B_{sr}=f_s\circ d\circ u_r,\qquad GD=B.
-$$
+$G_{st}=f_s\circ m_t,\qquad B_{sr}=f_s\circ d\circ u_r,\qquad GD=B.$
 
 In the [coloured crossing example](papers/1404.5752.md#web-algebras-and-link-homology) the dimensions are $6,36,36$. I get six nonzero entries in $B_1B_0$ and none in $B_1G^{-1}B_0$, with $G$ the middle pairing.
 
 **Just want the graded dimensions?** Over a field, skip the solve. Use the same target pairing for every incoming edge and assemble the full signed matrix $B_i$. Since $B_i=G_{i+1}D_i$, the ranks are correct even when the raw matrices fail to compose to zero. In each internal degree,
 
-$$
-\dim H^i=\dim C^i-\mathrm{rank}\,B_{i-1}-\mathrm{rank}\,B_i.
-$$
+$\dim H^i=\dim C^i-\mathrm{rank}\,B_{i-1}-\mathrm{rank}\,B_i.$
 
 </details>
 
@@ -187,9 +183,7 @@ Why is the circle value insufficient? At $q=1$ a superspace with $n+1$ even vect
 
 **Hecke.** For [Theorem 5.1](https://arxiv.org/pdf/1507.07676v3#page=21), put $Q=q^2$ and $P_d(Q)=\prod_{i=1}^d(1+Q+\cdots+Q^{i-1})$. In type A require $P_d(Q)\ne0$. In type B require
 
-$$
-P_d(Q)\prod_{-d<j<d}(1+Q^{j+1})\ne0.
-$$
+$P_d(Q)\prod_{-d<j<d}(1+Q^{j+1})\ne0.$
 
 The extra factors come from [Ariki’s criterion](https://arxiv.org/pdf/math/0204025#page=13) with parameters $Q,-1$. For $B_2$ the factor $1+Q^2$ vanishes whenever $q$ has order eight.
 
@@ -215,10 +209,7 @@ For negative $\delta$ the residue at large odd primes is $p+\delta$, which rever
 
 A faithful replacement for [Theorem 3.16](https://arxiv.org/pdf/2105.07049v3#page=17) over $\mathbb Z$ uses **two variables per strand**. Permute the pairs and let $t_u$ act on the first pair, written as a column, by $A^u B A^{-u}$, where
 
-$$
-A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
-B=\begin{pmatrix}1&0\\2&1\end{pmatrix}.
-$$
+$A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad B=\begin{pmatrix}1&0\\2&1\end{pmatrix}.$
 
 Nonzero powers of $A$ send $|x|<|y|$ into $|x|>|y|$, and nonzero powers of $B$ do the reverse. Thus $A,B$ freely generate by ping-pong. In a reduced product of the conjugates, consecutive distinct indices leave a nonzero power of $A$ between the $B$-powers. This gives a faithful action of $F_g$ on each pair, hence of $F_g^n\rtimes S_n$ on all pairs.
 
@@ -231,10 +222,8 @@ Nonzero powers of $A$ send $|x|<|y|$ into $|x|>|y|$, and nonzero powers of $B$ d
 
 **Take products twice.** In positive characteristic, using the [block and loop notation](papers/2004.10146.md#the-center) of the paper, the correction to [Theorem A](https://arxiv.org/pdf/2004.10146v2#page=1) is
 
-$$
-Z(\mathrm{Tilt})\cong\prod_{e\in\mathrm{Eve}}(\mathbb K\,1_e\oplus I_e),
-\qquad I_e=\prod_{v\in(e)_p\setminus\{e\}}\mathbb K X_v,\qquad I_e^2=0.
-$$
+$Z(\mathrm{Tilt})\cong\prod_{e\in\mathrm{Eve}}(\mathbb K\,1_e\oplus I_e),
+\qquad I_e=\prod_{v\in(e)_p\setminus\{e\}}\mathbb K X_v,\qquad I_e^2=0.$
 
 The outer product lets us project onto any selection of blocks. The inner one allows arbitrary loop coefficients. On $T(w-1)$ only indices $v\le w$ contribute, so each object sees a finite sum. The loops form a topological basis of the square-zero part.
 
