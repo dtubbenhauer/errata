@@ -15,9 +15,9 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 | [Type B webs](papers/1701.02932.md#fullness-and-centralizers) | In dimension three the determinant map changes parity. Every web preserves it, so fullness fails. | Adjoining parity on the orthogonal side removes this obstruction. Fullness still needs checking. |
 | [Link homology](papers/1404.5752.md#web-algebras-and-link-homology) | My recipe gives a $1$ where $d^2$ needs a $0$. Rescaling won’t help. | Solve $GD=B$ for the differential matrix $D$ using the full Gram matrix $G$. |
 | [Minimal web presentations](papers/2112.12688.md#the-rank-relation) | The antisymmetrizer on $n+1$ strands can survive at rank $n$. | Add the rank relation in Definition 2.8. |
-| [Generic foams](papers/1601.08010.md#the-six-parameters) | The six-parameter construction can fail to be monoidal. Dot migration can kill a nonzero identity. | I don’t have a general fix yet. |
+| [Generic foams](papers/1601.08010.md#the-six-parameters) | The six-parameter construction can fail to be monoidal. Dot migration can kill a nonzero identity. | Use the [compatible parameters](#main-fixes) in $Q$ for the universal construction. |
 | [Verma Howe duality and LKB](papers/2207.09124.md#braids-and-simplicity) | At $q=4$, the admissible tuple $(1/2,1,0)$ gives a reducible two-dimensional pure braid representation. | Excluding integral entries removes this example. I don’t know if that suffices. |
-| [Finitary birepresentations](papers/2008.01658.md#the-double-centralizer-theorem) | With the stated injectivity condition, even the identity can be missing from the double centralizer functor’s image. | Try requiring injectivity among equivariant functors. This needs checking. |
+| [Finitary birepresentations](papers/2008.01658.md#the-double-centralizer-theorem) | With the stated injectivity condition, even the identity can be missing from the double centralizer functor’s image. | Use [injective bicomodules](#main-fixes), subject to the comparison in §5. |
 | [Rank one web representations](papers/2307.00785.md) | The GL₂ equations miss a full rotation. For SO₃ at $q=1$, symmetric and alternating tensors give inequivalent examples in dimension three. | Impose rotation invariance and change bases simultaneously. For SO₃ at $q=1$ in dimension three I get [three classes](#main-fixes). |
 | [Hecke and Brauer algebras](papers/1507.07676.md#semisimplicity-criteria) | The criterion fails in type $B_2$ at a primitive eighth root. The sign of the Brauer parameter matters too. | Use Ariki’s criterion in type B. For Brauer in characteristic zero, separate positive, negative even and negative odd integers. |
 | [Handlebody polynomial action](papers/2105.07049.md#braids-and-the-polynomial-action) | Distinct free group elements act identically. | Drop faithfulness. The semidirect product still gives the group basis. |
@@ -66,6 +66,49 @@ Rotation and $H=I$ give associativity. The inverse tensor of the pairing $(u,v)\
 - On $M_2(\mathbb C)$ write $\varphi(x)=\operatorname{tr}(Qx)$. Then $\operatorname{tr}Q=1$ and $\operatorname{tr}(Q^{-1})=4$, giving $\det Q=1/4$. Hence $Q$ is conjugate to $I/2$ or a single Jordan block with eigenvalue $1/2$.
 
 Conversely, take $V=\ker\varphi$ and recover $b$ and $m$ from the product above. An equivalence preserves both the algebra and $\varphi$, so the three cases are distinct.
+
+</details>
+
+<details>
+<summary><strong>Generic gl₂-foams</strong></summary>
+
+**Tie the seam parameters to the phantom trace.** For [Theorem 2.1](https://arxiv.org/pdf/1601.08010v3#page=4), specialize the closed evaluation **before** taking the universal construction. A sufficient choice is the paper’s family $Q$,
+
+$$
+P=(\alpha,0,1,\varepsilon\omega^2,\omega,\varepsilon\omega),
+\qquad \varepsilon=\pm1,\quad \omega\text{ invertible}.
+$$
+
+For $\varepsilon=-1$ we can even keep $\beta$ arbitrary. The seam functional on ordinary labels $a,b$ is $\omega\operatorname{tr}_o(a\,\sigma(b))$, where $\sigma(X)=X$ for the plus sign and $\sigma(X)=\beta-X$ for the minus sign. Both substitutions are involutions of the dot algebra. This is exactly what fails in the [counterexample](papers/1601.08010.md#the-six-parameters).
+
+**Why monoidal?** At $\omega=1$ the plus sign amounts to erasing the phantom facets. The minus sign gives Blanchet evaluation with $h=\beta$ and $t=\alpha$ [as in Beliakova–Hogancamp–Putyra–Wehrli, §2.5](https://arxiv.org/pdf/1903.12194#page=14). In either case a [cup basis](https://arxiv.org/pdf/1903.12194#page=12) amounts to choosing which ordinary circles get a dot. Disjoint union takes pairs of basis elements to a basis.
+
+After removing phantom dots, restoring $\omega$ multiplies a closed evaluation by $\omega^{\chi(S_p)}$, where $S_p$ is the phantom surface. Each seam contributes $\omega$ and a phantom component of genus $g$ with $b$ boundary circles contributes $\omega^{2-2g-2b}$. Thus gluing only rescales rows and columns of the pairing by units, up to a common boundary factor.
+
+This fixes the state spaces. The [faithfulness issue for bimodules](papers/1601.08010.md#foams-and-actions-on-bimodules) persists even in $Q$.
+
+</details>
+
+<details>
+<summary><strong>Finitary birepresentations</strong></summary>
+
+**Keep both coactions when testing injectivity.** In [Theorem 5.3](https://arxiv.org/pdf/2008.01658v3#page=51) the underlying linear functor forgets too much. In the [example with complexes](papers/2008.01658.md#the-double-centralizer-theorem) the identity passes this test, although every object of the additive cell closure sends the line to an even-dimensional space.
+
+Here is a conditional repair. Let $C$ be the coalgebra of §5, take $C^\star\dashv C$ and put $D=C^\star C$ as in [(5.7)](https://arxiv.org/pdf/2008.01658v3#page=52). Assume the comparison in [Claims 1 and 2](https://arxiv.org/pdf/2008.01658v3#page=53) identifies the double centralizer with a full subcategory of $D$-bicomodules in the injective abelianization of $\mathcal C_{\mathcal H}$, sending the action of $F$ to $C^\star F C$.
+
+Take as target the **direct summands of cofree bicomodules** $DGD$, with $G$ in $\mathcal C_{\mathcal H}$. These are the injectives in the ambient bicomodule category by the two-sided version of [Lemma 4.1](https://arxiv.org/pdf/2008.01658v3#page=22).
+
+Why this target? Assume $\mathcal H$ is stable under adjoints and is a single left and right cell in $\mathcal C_{\mathcal H}$. Then the $CGC^\star$ generate $\operatorname{add}(\mathcal H)$ under sums and summands. Indeed, each $F\in\mathcal H$ is a summand of both $CU$ and $VC^\star$ for suitable $U,V$. By the zigzag identity it is a summand of $FF^\star F$, hence of $C(UF^\star V)C^\star$.
+
+The image of $CGC^\star$ is $DGD$. For maps into these generators, cofreeness and adjunction give
+
+$$
+\operatorname{Hom}_{D\text{-}D}(C^\star F C,DGD)
+\cong \operatorname{Hom}(C^\star F C,G)
+\cong \operatorname{Hom}(F,CGC^\star).
+$$
+
+The inverse sends $f$ to $C^\star f C$. Now split idempotents on both sides. The point still to check in full generality is the comparison with the double centralizer.
 
 </details>
 
