@@ -6,6 +6,17 @@ The list is a work in progress. It omits proof issues and purely typographical c
 
 Papers are grouped by the year of their first arXiv submission, following the [preprint list](https://www.dtubbenhauer.com/preprint.html).
 
+## Papers from 2022
+
+| Preprint | Paper and corrections | Version checked |
+| --- | --- | --- |
+| 2022 | [A formula to evaluate type A webs and link polynomials](papers/2209.12169.md) · with Abel Lacabanne and Pedro Vaz | [2209.12169v2](https://arxiv.org/abs/2209.12169v2) |
+| 2022 | [Verma Howe duality and LKB representations](papers/2207.09124.md) · with Abel Lacabanne and Pedro Vaz | [2207.09124v3](https://arxiv.org/abs/2207.09124v3) |
+| 2022 | [Sandwich cellularity and a version of cell theory](papers/2206.06678.md) | [2206.06678v2](https://arxiv.org/abs/2206.06678v2) |
+| 2022 | [Annular webs and Levi subalgebras](papers/2204.00947.md) · with Abel Lacabanne and Pedro Vaz | [2204.00947v2](https://arxiv.org/abs/2204.00947v2) |
+| 2022 | [Cellularity for weighted KLRW algebras of types B, A⁽²⁾, D⁽²⁾](papers/2201.01998.md) · with Andrew Mathas | [2201.01998v3](https://arxiv.org/abs/2201.01998v3) |
+| 2022 | [Monoidal categories, representation gap and cryptography](papers/2201.01805.md) · with Mikhail Khovanov and Maithreya Sitaraman | [2201.01805v2](https://arxiv.org/abs/2201.01805v2) |
+
 ## Papers from 2021
 
 | Preprint | Paper and corrections | Version checked |
