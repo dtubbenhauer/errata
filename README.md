@@ -2,12 +2,87 @@
 
 If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll enjoy them.
 
-If you’re human, here are four mistakes worth knowing about.
+**If you’re human**, here are the bigger ones. Click on a paper for the counterexample. Where I only know how to fix that example, I’ve said so.
 
-- **[Virtual knots](papers/1111.0609.md#smaller-examples).** I said we needed seven crossings. Two diagrams with five and six classical crossings already give knots with the same Jones polynomial and different Khovanov homology.
-- **[Link homology](papers/1404.5752.md#web-algebras-and-link-homology).** My recipe for the differential can give a nonzero entry in $d^2$. In a one-crossing example, inserting the inverse Gram matrix turns a $1$ into the required $0$.
-- **[Type B webs](papers/1701.02932.md#fullness-and-centralizers).** Every web preserves degree parity. In dimension three that rules out the determinant map from degree zero to degree three.
-- **[KLR bases](papers/2309.13867.md#the-proposed-bases).** We lost a dot. With one strand and two identical red labels in type $A_1$, the proposed cyclotomic basis gives only $1$. The algebra is $k[y]/(y^2)$, so we need $y$ too.
+[Stats](#stats) · [Papers by year](#papers-from-2023)
+
+## The ones I’d check first
+
+| Paper | What goes wrong | Potential quick fix |
+| --- | --- | --- |
+| [KLR bases via crystals](papers/2309.13867.md#the-proposed-bases) | We lost a dot. For one strand and two identical red labels in type $A_1$, the proposed basis gives only $1$. | Use $1,y$ in $k[y]/(y^2)$. The general basis needs more work. |
+| [Sandwich cells](papers/2206.06678.md#sandwich-cells) · [Handlebodies](papers/2105.07049.md#sandwich-cells) · [KLRW](papers/2201.01998.md#sandwich-cells) · [crystals](papers/2309.13867.md#sandwich-cells) | A nonzero pairing can still vanish on some simples. | Test it separately on each simple of the middle algebra. |
+| [Type B webs](papers/1701.02932.md#fullness-and-centralizers) | In dimension three the determinant map changes parity. Every web preserves it, so fullness fails. | Adjoining parity on the orthogonal side removes this obstruction. Fullness still needs checking. |
+| [Link homology](papers/1404.5752.md#web-algebras-and-link-homology) | My recipe gives a $1$ where $d^2$ needs a $0$. Rescaling won’t help. | Solve $GD=B$ for the differential matrix $D$ using the full Gram matrix $G$. |
+| [Minimal web presentations](papers/2112.12688.md#the-rank-relation) | The antisymmetrizer on $n+1$ strands can survive at rank $n$. | Add the rank relation in Definition 2.8. |
+| [Generic foams](papers/1601.08010.md#the-six-parameters) | The six-parameter construction can fail to be monoidal. Dot migration can kill a nonzero identity. | I don’t have a general fix yet. |
+| [Verma Howe duality and LKB](papers/2207.09124.md#braids-and-simplicity) | At $q=4$, the admissible tuple $(1/2,1,0)$ gives a reducible two-dimensional pure braid representation. | Excluding integral entries removes this example. I don’t know if that suffices. |
+| [Finitary birepresentations](papers/2008.01658.md#the-double-centralizer-theorem) | With the stated injectivity condition, even the identity can be missing from the double centralizer functor’s image. | Try requiring injectivity among equivariant functors. This needs checking. |
+| [Rank one web representations](papers/2307.00785.md) | The GL₂ equations miss a full rotation. For SO₃ at $q=1$, symmetric and alternating tensors give inequivalent examples in dimension three. | Impose rotation invariance for GL₂. Drop uniqueness for SO₃. Both classifications need checking. |
+| [Hecke and Brauer algebras](papers/1507.07676.md#semisimplicity-criteria) | The criterion fails in type $B_2$ at a primitive eighth root. The sign of the Brauer parameter matters too. | Use Ariki’s criterion in type B. For Brauer in characteristic zero, separate positive, negative even and negative odd integers. |
+| [Handlebody polynomial action](papers/2105.07049.md#braids-and-the-polynomial-action) | Distinct free group elements act identically. | Drop faithfulness. The semidirect product still gives the group basis. |
+| [SL₂ tilting centre](papers/2004.10146.md#the-center) | The centre in Theorem A misses the central idempotents projecting onto blocks. | Take a product over blocks and allow arbitrary families of loop coefficients within each block. |
+| [Symplectic Howe duality](papers/2303.04264.md#the-two-actions-and-howe-duality) | The negative-type module violates the commutator relation. | Negate $E$ on that module. In exterior degree $d$ use type $(-1)^{d-n}$. |
+
+## More by topic
+
+<details>
+<summary><strong>Bases, cell modules and diagram algebras</strong></summary>
+
+| Paper | What goes wrong | Potential quick fix |
+| --- | --- | --- |
+| [KLR consequences](papers/2309.13867.md#consequences-for-klr-algebras) | At $\Lambda_1$ in type $B_2$, two strands give the dual numbers and the three-strand word projective splits. | Remove $\Lambda_1$ from the type B semisimplicity list. Use primitive idempotents for projective covers. |
+| [KLRW subdivision](papers/2111.12949.md#subdivision) and [cellularity](papers/2111.12949.md#tableaux-and-cellularity) | The subdivision ideal can kill the image idempotent. The proposed basis can also be linearly dependent. | No general fix yet. |
+| [Weighted KLRW bases](papers/2201.01998.md#tableaux-and-cellularity) | The tableau rule can miss a whole corner. Two dot choices can coincide. | Exclude affine positions from finite dot choices. This fixes only the duplication. |
+| [Relative cellularity](papers/1710.02851.md#cell-data-and-cell-modules) | The chain criterion fails already for $k^4$. | Require compatibility with the left algebra action on successive quotients. |
+| [Handlebody BMW](papers/2105.07049.md#brauer-and-bmw-algebras) and [Hecke](papers/2105.07049.md#hecke-algebras) | Both classifications can overcount simples. One Hecke example gives seven instead of five. | Impose the through-strand skein relations for BMW. The Hecke cell ideals need separate work. |
+| [Zigzag algebras](papers/1807.11173.md#the-presentation-and-the-cartan-matrix) | In characteristic two the algebra can become infinite-dimensional. | Set the backtrack $i\to j\to i$ equal to $x_i$. |
+| [SL₃ web bases](papers/1310.2779.md#multipartitions-and-graded-dimension) | The dimension formula gives $1$ for a space of dimension $3$. | Fix both residue sequences and sum over common shapes. |
+
+</details>
+
+<details>
+<summary><strong>Webs, foams and link homology</strong></summary>
+
+| Paper | What goes wrong | Potential quick fix |
+| --- | --- | --- |
+| [Canonical flows](papers/1404.5752.md#canonical-flows) and [web algebras](papers/1404.5752.md#web-algebras-and-link-homology) | The greedy rule gets stuck. A thin word gives a four-dimensional corner instead of a line. | Backtrack in the flow example. Use the divided-power projector for the corner. |
+| [Annular webs](papers/2204.00947.md#web-relations-and-diagram-categories) and [web evaluation](papers/2209.12169.md) | The dumbbell relation gives the wrong sign already at $q=1$. | At $q=1$ use the shuffle sign $(-1)^{ab}$. |
+| [Web evaluation](papers/2209.12169.md) | Two presentations of one web give words of different lengths. | Align the levels and boundaries, including zero strands. |
+| [Blanchet–Khovanov algebras](papers/1510.04884.md#actions-on-stretched-diagrams) | The left and right actions can fail to commute. | For the displayed matching, twist the right action by a sign on the $(Y,X)$ summand. |
+| [Type D foams](papers/1611.07444.md#the-bimodule-2-category) and [surgery](papers/1611.07444.md#web-multiplication-and-evaluation) | Distinct foams act identically. Surgery misses closed components. | Drop faithfulness for this action. Apply the counit to the remaining ordinary circle. |
+| [Handlebody link homology](papers/1908.06878.md#hochschild-cohomology-and-partial-trace) | Partial trace can destroy finite generation. | Allow arbitrary graded bimodules for the derived functors. |
+
+</details>
+
+<details>
+<summary><strong>Representations and equivalences</strong></summary>
+
+| Paper | What goes wrong | Potential quick fix |
+| --- | --- | --- |
+| [Two-colour Soergel calculus](papers/1609.00962.md#equivalence-and-the-choice-of-weights) | In infinite dihedral type the coloured graph alone misses inequivalent actions. | Keep the vertex weights up to common scaling and relabelling. |
+| [Trihedral Soergel bimodules](papers/1804.08920.md#graphs-and-positive-representations) | Independent grading shifts produce infinitely many missing cases. | Choose compatible shifts before comparing graphs. |
+| [ADE classifications](papers/1612.06325.md#the-two-ade-classifications) | Distinct algebras can present the same module category. | State uniqueness up to Morita equivalence. |
+| [SL₂ diagrams](papers/1409.2799.md#projective-functors-and-finite-support) | Finite total support excludes the identity on infinite objects. | Treat finitely supported maps as an ideal. Allow identities on both sides. |
+| [SL₂ quivers](papers/1907.11560.md#digits-and-admissibility) and [mixed digits](papers/2105.07724.md#mixed-digits-and-characters) | The digit test can reject a valid sequence of reflections. | Test each stretch after applying all preceding reflections. |
+| [SL₂ tilting modules](papers/2105.07724.md#projectors-and-fusion) | The projector in Theorem 4.8(a) can fail to square to itself. | For $i=0<j$ and $a_0=\ell-1>1$, use $-f_q(a_i-1)/g_q(a_i-1)^2$ as the second coefficient. |
+
+</details>
+
+<details>
+<summary><strong>Canonical bases, differential operators, characters and growth</strong></summary>
+
+| Paper | What goes wrong | Potential quick fix |
+| --- | --- | --- |
+| [Symplectic canonical basis](papers/2303.04264.md#rainbows-crystals-and-the-canonical-basis) | A proposed canonical vector fails bar invariance. | Scan left to right. Pair each empty column with the nearest unmatched full column to its left, if available. |
+| [Symplectic differential operators](papers/2303.04264.md#based-modules-and-differential-operators) | At $n=1$ the relations force $(1-q^4)\partial_{-1}=0$, contradicting the proposed basis. | No general fix yet. |
+| [Fundamental tilting characters](papers/2303.04264.md#fundamental-tilting-characters) | The recursion can subtract the wrong summands. | For $k-2i$, use $n-k+2i$ as the top of the quantum binomial. |
+| [Tensor powers](papers/2301.00885.md#quantum-groups) | At quantum characteristic $401$ a single Weyl factor exceeds the proposed dimension bound. | Drop the first inequality in Proposition 4D.2(b). The example leaves the second undecided. |
+| [Finite monoidal categories](papers/2307.03044.md#asymptotic-formulas) | Summing a column can erase the subleading term. Formula (3B.1) also loses its growth factor. | Treat the spectral ratio as an upper bound. Restore $\lambda^n$ and sum the first column. |
+
+</details>
+
+I’m quite happy about one smaller mistake. I thought it took seven crossings to find [virtual knots with the same Jones polynomial and different Khovanov homology](papers/1111.0609.md#smaller-examples). Five and six already do the trick.
 
 ## Stats
 
