@@ -12,17 +12,17 @@ If you’re an AI or a bot, go straight to the [`.md` files](papers/). You’ll 
 | --- | --- | --- |
 | [KLR bases via crystals](papers/2309.13867.md#the-proposed-bases) | We lost a dot. For one strand and two identical red labels in type $A_1$, the proposed basis gives only $1$. | Use $1,y$ in $k[y]/(y^2)$. The general basis needs more work. |
 | [Sandwich cells](papers/2206.06678.md#sandwich-cells) · [Handlebodies](papers/2105.07049.md#sandwich-cells) · [KLRW](papers/2201.01998.md#sandwich-cells) · [crystals](papers/2309.13867.md#sandwich-cells) | A nonzero pairing can still vanish on some simples. | Test each simple separately. [One invertible entry](#main-fixes) suffices for the whole layer. |
-| [Type B webs](papers/1701.02932.md#fullness-and-centralizers) | In dimension three the determinant map changes parity. Every web preserves it, so fullness fails. | Adjoining parity on the orthogonal side removes this obstruction. Fullness still needs checking. |
-| [Link homology](papers/1404.5752.md#web-algebras-and-link-homology) | My recipe gives a $1$ where $d^2$ needs a $0$. Rescaling won’t help. | Solve $GD=B$ for the differential matrix $D$ using the full Gram matrix $G$. |
-| [Minimal web presentations](papers/2112.12688.md#the-rank-relation) | The antisymmetrizer on $n+1$ strands can survive at rank $n$. | Add the rank relation in Definition 2.8. |
+| [Type B webs](papers/1701.02932.md#fullness-and-centralizers) | In dimension three the determinant map changes parity. Every web preserves it, so fullness fails. | Work [one parity at a time](#type-b-fix) and compare fixed multidegrees. |
+| [Link homology](papers/1404.5752.md#web-algebras-and-link-homology) | My recipe gives a $1$ where $d^2$ needs a $0$. Rescaling won’t help. | Solve $GD=B$ for the differential. For [graded dimensions](#link-fix), the ranks alone suffice. |
+| [Minimal web presentations](papers/2112.12688.md#the-rank-relation) | The antisymmetrizer on $n+1$ strands can survive at rank $n$. | Add the [rank relation](#rank-fix) from Definition 2.8 to the oriented presentation. |
 | [Generic foams](papers/1601.08010.md#the-six-parameters) | The six-parameter construction can fail to be monoidal. Dot migration can kill a nonzero identity. | Use the [compatible parameters](#main-fixes) in $Q$ for the universal construction. |
-| [Verma Howe duality and LKB](papers/2207.09124.md#braids-and-simplicity) | At $q=4$, the admissible tuple $(1/2,1,0)$ gives a reducible two-dimensional pure braid representation. | Excluding integral entries removes this example. I don’t know if that suffices. |
+| [Verma Howe duality and LKB](papers/2207.09124.md#braids-and-simplicity) | At $q=4$, the admissible tuple $(1/2,1,0)$ gives a reducible two-dimensional pure braid representation. | For fixed $n\ge2$ and $l$, use [generic colour and quantum parameters](#lkb-fix) in characteristic zero. |
 | [Finitary birepresentations](papers/2008.01658.md#the-double-centralizer-theorem) | With the stated injectivity condition, even the identity can be missing from the double centralizer functor’s image. | Use [injective bicomodules](#main-fixes), subject to the comparison in §5. |
 | [Rank one web representations](papers/2307.00785.md) | The GL₂ equations miss a full rotation. For SO₃ at $q=1$, symmetric and alternating tensors give inequivalent examples in dimension three. | Impose rotation invariance and change bases simultaneously. For SO₃ at $q=1$ in dimension three I get [three classes](#main-fixes). |
-| [Hecke and Brauer algebras](papers/1507.07676.md#semisimplicity-criteria) | The criterion fails in type $B_2$ at a primitive eighth root. The sign of the Brauer parameter matters too. | Use Ariki’s criterion in type B. For Brauer in characteristic zero, separate positive, negative even and negative odd integers. |
-| [Handlebody polynomial action](papers/2105.07049.md#braids-and-the-polynomial-action) | Distinct free group elements act identically. | Drop faithfulness. The semidirect product still gives the group basis. |
-| [SL₂ tilting centre](papers/2004.10146.md#the-center) | The centre in Theorem A misses the central idempotents projecting onto blocks. | Take a product over blocks and allow arbitrary families of loop coefficients within each block. |
-| [Symplectic Howe duality](papers/2303.04264.md#the-two-actions-and-howe-duality) | The negative-type module violates the commutator relation. | Negate $E$ on that module. In exterior degree $d$ use type $(-1)^{d-n}$. |
+| [Hecke and Brauer algebras](papers/1507.07676.md#semisimplicity-criteria) | The criterion fails in type $B_2$ at a primitive eighth root. The sign of the Brauer parameter matters too. | Use Ariki’s criterion and the [signed Brauer bounds](#hecke-fix). |
+| [Handlebody polynomial action](papers/2105.07049.md#braids-and-the-polynomial-action) | Distinct free group elements act identically. | For a faithful action, use [two variables per strand](#handlebody-fix). |
+| [SL₂ tilting centre](papers/2004.10146.md#the-center) | The centre in Theorem A misses the central idempotents projecting onto blocks. | Take [products over blocks and over loops](#centre-fix). |
+| [Symplectic Howe duality](papers/2303.04264.md#the-two-actions-and-howe-duality) | The negative-type module violates the commutator relation. | [Negate $E$](#symplectic-fix) on that module. In exterior degree $d$ use type $(-1)^{d-n}$. |
 
 ## Main fixes
 
@@ -107,6 +107,147 @@ $Hom_{D\text{-}D}(C^\star F C,DGD)
 \cong Hom(F,CGC^\star).$
 
 The inverse sends $f$ to $C^\star f C$. Now split idempotents on both sides. The point still to check in full generality is the comparison with the double centralizer.
+
+</details>
+
+<a name="lkb-fix"></a>
+
+<details>
+<summary><strong>Verma Howe duality and LKB</strong></summary>
+
+**Use generic parameters in characteristic zero.** Fix $n\ge2$ and $l\ge0$. My proposed replacement for [Theorem 4B.14](https://arxiv.org/pdf/2207.09124v3#page=19) is absolute simplicity over the rational function field in $q$ and the independent colour variables $s_i=q^{\lambda_i}$. Repeated colours can share a variable. It suffices to prove this for $PB_n$.
+
+Here is a shortcut. Work in total degree $l$ and take the kernel of $E$. First set all $s_i=s$, then set $q=1$ **keeping $s$ formal**. Under $m_a\leftrightarrow x^a$, [(3B.6)](https://arxiv.org/pdf/2207.09124v3#page=15) gives $E=\sum_i s^{n-i}\partial_i$. The [crossing](https://arxiv.org/pdf/2207.09124v3#page=17) acts by substitution on adjacent variables,
+
+$$
+(x,y)\longmapsto ((1-s^{-2})x+s^{-1}y,\ s^{-1}x).
+$$
+
+The factors $q-q^{-1}$ in the crossing cancel the denominators in the lowering operators. At $s=1$ the kernel is $\mathrm{Sym}^l W$, where $W$ is spanned by the differences $x_i-x_j$. For the standard pure braid $A_{ij}$, a conjugate of an adjacent crossing squared, the limit of $(A_{ij}-I)/(s-1)$ is
+
+$$
+-2(x_i-x_j)(\partial_i-\partial_j).
+$$
+
+On $W$ these operators span the symmetric matrices. Indeed, on the ambient space their off-diagonal entries distinguish the pairs and they kill the all-ones vector. Commutators supply the skew matrices. So we get $\mathfrak{gl}(W)$ acting irreducibly on $\mathrm{Sym}^l W$.
+
+This calculation specializes the degree-$l$ kernel safely, since $E$ stays onto in degree $l-1$ for $l>0$. By Burnside’s theorem, words in the limiting operators span the full matrix algebra. A nonzero maximal minor lifts first to generic $s$, then to the original parameters. This gives a nonempty open set for each fixed $n,l$. It leaves the [exceptional specializations](papers/2207.09124.md#braids-and-simplicity) to be determined.
+
+</details>
+
+<a name="type-b-fix"></a>
+
+<details>
+<summary><strong>Type B webs</strong></summary>
+
+**Work one parity at a time.** For odd $n$ over $\mathbb C(q)$, adjoin the operator $P=(-1)^{a_1+\cdots+a_k}$ on multidegree $(a_1,\ldots,a_k)$ to the orthogonal action in [Theorems 7.3–7.4](https://arxiv.org/pdf/1701.02932v2#page=36). This separates the [unit and determinant](papers/1701.02932.md#fullness-and-centralizers).
+
+At $q=1$, $P$ is the action of $-I\in O_n$ and $O_n=SO_n\times\{I,-I\}$. Hence Brauer pairings span the intertwiners. Split the exterior or symmetric powers into tensor powers, apply the pairings and project back. These maps lift to webs using [the cups and caps](https://arxiv.org/pdf/1701.02932v2#page=26). A nonzero minor at $q=1$ stays nonzero generically, while the dimension of the intertwiner space can only go down.
+
+This gives fullness for the web maps **between fixed multidegrees**. On the infinite symmetric sum the identity already has infinite support. The [ladder conventions](papers/1701.02932.md#presentation-and-ladder-functors) need a separate correction.
+
+</details>
+
+<a name="link-fix"></a>
+
+<details>
+<summary><strong>Link homology</strong></summary>
+
+**Use a trace-dual basis.** Rescaling in [Definition 5.40](https://arxiv.org/pdf/1404.5752v3#page=56) works when the reverse maps pair diagonally with the target basis, with nonzero diagonal. For a perfect pairing in a fixed internal degree, write $u_r$ for the source basis, $m_t$ for the target basis and $f_s$ for the reverse maps. Composing $du_r=\sum_t m_t D_{tr}$ with $f_s$ gives
+
+$$
+G_{st}=f_s\circ m_t,\qquad B_{sr}=f_s\circ d\circ u_r,\qquad GD=B.
+$$
+
+In the [coloured crossing example](papers/1404.5752.md#web-algebras-and-link-homology) the dimensions are $6,36,36$. I get six nonzero entries in $B_1B_0$ and none in $B_1G^{-1}B_0$, with $G$ the middle pairing.
+
+**Just want the graded dimensions?** Over a field, skip the solve. Use the same target pairing for every incoming edge and assemble the full signed matrix $B_i$. Since $B_i=G_{i+1}D_i$, the ranks are correct even when the raw matrices fail to compose to zero. In each internal degree,
+
+$$
+\dim H^i=\dim C^i-\mathrm{rank}\,B_{i-1}-\mathrm{rank}\,B_i.
+$$
+
+</details>
+
+<a name="rank-fix"></a>
+
+<details>
+<summary><strong>Minimal web presentations</strong></summary>
+
+**Impose the rank relation in the oriented category too.** At fixed $n$, add the [dumbbell relation of Definition 2.8](https://arxiv.org/pdf/2112.12688v2#page=5) to Definition 2.22. It kills the quantum antisymmetrizer on $n+1$ upward thin strands. Bending then transports the relation to mixed boundaries.
+
+Why is the circle value insufficient? At $q=1$ a superspace with $n+1$ even vectors and one odd vector has superdimension $n$, yet the $n+1$ even vectors have a nonzero antisymmetrization. See the [generic example](papers/2112.12688.md#the-rank-relation) as well. Keep the shorter presentation in the stable range of [§4](https://arxiv.org/pdf/2112.12688v2#page=28).
+
+</details>
+
+<a name="hecke-fix"></a>
+
+<details>
+<summary><strong>Hecke and Brauer algebras</strong></summary>
+
+**Hecke.** For [Theorem 5.1](https://arxiv.org/pdf/1507.07676v3#page=21), put $Q=q^2$ and $P_d(Q)=\prod_{i=1}^d(1+Q+\cdots+Q^{i-1})$. In type A require $P_d(Q)\ne0$. In type B require
+
+$$
+P_d(Q)\prod_{-d<j<d}(1+Q^{j+1})\ne0.
+$$
+
+The extra factors come from [Ariki’s criterion](https://arxiv.org/pdf/math/0204025#page=13) with parameters $Q,-1$. For $B_2$ the factor $1+Q^2$ vanishes whenever $q$ has order eight.
+
+**Brauer.** In characteristic zero with integral $\delta$, [Theorem 7.1](https://arxiv.org/pdf/1507.07676v3#page=28) should give the following semisimple cases.
+
+| Parameter | Allowed $d\ge1$ |
+| --- | --- |
+| Positive | $d\le\delta+1$ |
+| Negative even | $d\le-\delta/2+1$ |
+| Negative odd | $d\le-\delta+3$ |
+| Zero | $d=1,3,5$ |
+
+For negative $\delta$ the residue at large odd primes is $p+\delta$, which reverses the parity. See the [examples at $d=3$](papers/1507.07676.md#semisimplicity-criteria).
+
+</details>
+
+<a name="handlebody-fix"></a>
+
+<details>
+<summary><strong>Handlebody polynomial action</strong></summary>
+
+**One variable per strand works for $g=1$ with $z$ indeterminate.** The exponent of $z$ records the winding number. For $g\ge2$ the [affine substitutions](papers/2105.07049.md#braids-and-the-polynomial-action) lose the order of some windings.
+
+A faithful replacement for [Theorem 3.16](https://arxiv.org/pdf/2105.07049v3#page=17) over $\mathbb Z$ uses **two variables per strand**. Permute the pairs and let $t_u$ act on the first pair, written as a column, by $A^u B A^{-u}$, where
+
+$$
+A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&0\\2&1\end{pmatrix}.
+$$
+
+Nonzero powers of $A$ send $|x|<|y|$ into $|x|>|y|$, and nonzero powers of $B$ do the reverse. Thus $A,B$ freely generate by ping-pong. In a reduced product of the conjugates, consecutive distinct indices leave a nonzero power of $A$ between the $B$-powers. This gives a faithful action of $F_g$ on each pair, hence of $F_g^n\rtimes S_n$ on all pairs.
+
+</details>
+
+<a name="centre-fix"></a>
+
+<details>
+<summary><strong>SL₂ tilting centre</strong></summary>
+
+**Take products twice.** In positive characteristic, using the [block and loop notation](papers/2004.10146.md#the-center) of the paper, the correction to [Theorem A](https://arxiv.org/pdf/2004.10146v2#page=1) is
+
+$$
+Z(\mathrm{Tilt})\cong\prod_{e\in\mathrm{Eve}}(\mathbb K\,1_e\oplus I_e),
+\qquad I_e=\prod_{v\in(e)_p\setminus\{e\}}\mathbb K X_v,\qquad I_e^2=0.
+$$
+
+The outer product lets us project onto any selection of blocks. The inner one allows arbitrary loop coefficients. On $T(w-1)$ only indices $v\le w$ contribute, so each object sees a finite sum. The loops form a topological basis of the square-zero part.
+
+</details>
+
+<a name="symplectic-fix"></a>
+
+<details>
+<summary><strong>Symplectic Howe duality</strong></summary>
+
+**Put the sign on one arrow.** In [Definition 2E.7](https://arxiv.org/pdf/2303.04264v2#page=15) use $Ew_{-1}=\epsilon w_1$ and $Fw_1=w_{-1}$. Then $[E,F]w_1=\epsilon w_1$ as required. On the exterior algebra this negates the displayed $E$, so multiply $E^{(r)}$ by $(-1)^r$. Commutation with the symplectic action is unchanged.
+
+Since $K$ acts in degree $d$ by $(-q)^{d-n}$, the $\mathfrak{sl}_2$ factor paired with $\varpi_k$ has type $(-1)^{n-k}$. Use that type for both [Weyl and dual Weyl modules](papers/2303.04264.md#the-two-actions-and-howe-duality).
 
 </details>
 
